@@ -1,12 +1,35 @@
 import * as EasterDate from "easter-date";
 import { DateTime, Interval } from "luxon";
 
+/** Easter days are Czech holidays, so they are returned as days in Prague. */
+const zone = "Europe/Prague";
+
+/**
+ * Returns midnight in Prague of a calendar day from easter-date.
+ * @param date
+ */
+function toPragueDate(date: EasterDate.PlainDateLike): DateTime {
+	return DateTime.fromObject(date, { zone });
+}
+
+/**
+ * Checks the calendar day of `date` with an easter-date check. A `DateTime` is
+ * read in its own zone, a `Date` in the process time zone. An invalid date is
+ * never an Easter day.
+ * @param date
+ * @param check
+ */
+function isDay(date: DateTime | Date, check: (day: EasterDate.PlainDateLike) => boolean): boolean {
+	const { year, month, day, isValid } = date instanceof Date ? DateTime.fromJSDate(date) : date;
+	return isValid && check({ year, month, day });
+}
+
 /**
  * Returns the date of Easter Monday for a given year.
  * @param year
  */
 export function getEasterMonday(year: number): DateTime {
-	return DateTime.fromJSDate(EasterDate.getEasterMonday(year)).setZone("Europe/Prague").startOf("day");
+	return toPragueDate(EasterDate.getEasterMondayPlainDate(year));
 }
 
 /**
@@ -14,7 +37,7 @@ export function getEasterMonday(year: number): DateTime {
  * @param date
  */
 export function isEasterMonday(date: DateTime | Date): boolean {
-	return EasterDate.isEasterMonday(date instanceof Date ? date : date.toJSDate());
+	return isDay(date, EasterDate.isEasterMonday);
 }
 
 /**
@@ -23,7 +46,7 @@ export function isEasterMonday(date: DateTime | Date): boolean {
  * @param year
  */
 export function getEaster(year: number): DateTime {
-	return DateTime.fromJSDate(EasterDate.getEaster(year)).setZone("Europe/Prague").startOf("day");
+	return toPragueDate(EasterDate.getEasterPlainDate(year));
 }
 
 /**
@@ -31,7 +54,7 @@ export function getEaster(year: number): DateTime {
  * @param year
  */
 export function getEasterSunday(year: number): DateTime {
-	return DateTime.fromJSDate(EasterDate.getEasterSunday(year)).setZone("Europe/Prague").startOf("day");
+	return getEaster(year);
 }
 
 /**
@@ -39,7 +62,7 @@ export function getEasterSunday(year: number): DateTime {
  * @param date
  */
 export function isEasterSunday(date: DateTime | Date): boolean {
-	return EasterDate.isEasterSunday(date instanceof Date ? date : date.toJSDate());
+	return isDay(date, EasterDate.isEasterSunday);
 }
 
 /**
@@ -47,7 +70,7 @@ export function isEasterSunday(date: DateTime | Date): boolean {
  * @param year
  */
 export function getHolySaturday(year: number): DateTime {
-	return DateTime.fromJSDate(EasterDate.getHolySaturday(year)).setZone("Europe/Prague").startOf("day");
+	return toPragueDate(EasterDate.getHolySaturdayPlainDate(year));
 }
 
 /**
@@ -55,7 +78,7 @@ export function getHolySaturday(year: number): DateTime {
  * @param date
  */
 export function isHolySaturday(date: DateTime | Date): boolean {
-	return EasterDate.isHolySaturday(date instanceof Date ? date : date.toJSDate());
+	return isDay(date, EasterDate.isHolySaturday);
 }
 
 /**
@@ -63,7 +86,7 @@ export function isHolySaturday(date: DateTime | Date): boolean {
  * @param year
  */
 export function getGoodFriday(year: number): DateTime {
-	return DateTime.fromJSDate(EasterDate.getGoodFriday(year)).setZone("Europe/Prague").startOf("day");
+	return toPragueDate(EasterDate.getGoodFridayPlainDate(year));
 }
 
 /**
@@ -71,7 +94,7 @@ export function getGoodFriday(year: number): DateTime {
  * @param date
  */
 export function isGoodFriday(date: DateTime | Date): boolean {
-	return EasterDate.isGoodFriday(date instanceof Date ? date : date.toJSDate());
+	return isDay(date, EasterDate.isGoodFriday);
 }
 
 /**

@@ -42,7 +42,7 @@
 	},
 	"packageManager": "pnpm@12.16.1",
 	"dependencies": {
-		"easter-date": "2.0.2",
+		"easter-date": "3.0.0",
 		"luxon": "^3.7.2"
 	},
 	"devDependencies": {
