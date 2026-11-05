@@ -13,7 +13,7 @@ Public holidays and significant days in the Czech Republic.
 All functions are available in the main module. You can import them like this:
 
 ```javascript
-import * as holidays from 'holidays-cs';
+import * as holidays from "holidays-cs";
 ```
 
 [Luxon](https://moment.github.io/luxon/) is used for date manipulation.
@@ -24,24 +24,24 @@ you can use the `response.toJSDate()` method.
 ## Czech public holidays
 
 ```javascript
-import {DateTime} from 'luxon';
-import {isPublicHoliday, getPublicHoliday} from 'holidays-cs';
+import { DateTime } from "luxon";
+import { isPublicHoliday, getPublicHoliday } from "holidays-cs";
 
 // 1. january
-isPublicHoliday(DateTime.fromISO('2024-01-01')); // true
+isPublicHoliday(DateTime.fromISO("2024-01-01")); // true
 
 // 2. january
-isPublicHoliday(DateTime.fromISO('2024-01-02')); // false
+isPublicHoliday(DateTime.fromISO("2024-01-02")); // false
 
 // 17. november
-isPublicHoliday(DateTime.fromISO('2024-11-17')); // true
-getPublicHoliday(DateTime.fromISO('2024-11-17')); // Den boje za svobodu a demokracii (1939 a 1989)
+isPublicHoliday(DateTime.fromISO("2024-11-17")); // true
+getPublicHoliday(DateTime.fromISO("2024-11-17")); // Den boje za svobodu a demokracii (1939 a 1989)
 ```
 
 You can get all public holidays for a given year:
 
 ```javascript
-import {getPublicHolidaysList} from 'holidays-cs';
+import { getPublicHolidaysList } from "holidays-cs";
 
 getPublicHolidaysList(2024); // returns Map with all 13 holidays
 ```
@@ -51,18 +51,18 @@ getPublicHolidaysList(2024); // returns Map with all 13 holidays
 In the Czech Republic, shops are closed on some public holidays.
 
 ```javascript
-import {DateTime} from 'luxon';
-import {areShopsOpen, getShopsStatus} from 'holidays-cs';
+import { DateTime } from "luxon";
+import { areShopsOpen, getShopsStatus } from "holidays-cs";
 
 // 24. december 2024
-areShopsOpen(DateTime.fromISO('2024-12-24')); // true
+areShopsOpen(DateTime.fromISO("2024-12-24")); // true
 
 // 25. december 2024
-getShopsStatus(DateTime.fromISO('2024-12-25')); // otevřeno do 12:00 
+getShopsStatus(DateTime.fromISO("2024-12-25")); // otevřeno do 12:00
 
 // New Year's Day 2025
-areShopsOpen(DateTime.fromISO('2025-01-01')); // false
-getShopsStatus(DateTime.fromISO('2025-01-01')); // zavřeno
+areShopsOpen(DateTime.fromISO("2025-01-01")); // false
+getShopsStatus(DateTime.fromISO("2025-01-01")); // zavřeno
 ```
 
 ## Czech significant days
@@ -70,12 +70,12 @@ getShopsStatus(DateTime.fromISO('2025-01-01')); // zavřeno
 Significant days are not public holidays, but they are important in the Czech Republic.
 
 ```javascript
-import {DateTime} from 'luxon';
-import {isSignificantDay, getSignificantDay} from 'holidays-cs';
+import { DateTime } from "luxon";
+import { isSignificantDay, getSignificantDay } from "holidays-cs";
 
 // 16. jan 2024
-isSignificantDay(DateTime.fromISO('2024-01-16')); // true
-getSignificantDay(DateTime.fromISO('2024-01-16')).name; // Den památky Jana Palacha
+isSignificantDay(DateTime.fromISO("2024-01-16")); // true
+getSignificantDay(DateTime.fromISO("2024-01-16")).name; // Den památky Jana Palacha
 ```
 
 Visit the [significant days](https://cs.wikipedia.org/wiki/%C4%8Cesk%C3%BD_st%C3%A1tn%C3%AD_sv%C3%A1tek) page for more information.
@@ -90,7 +90,7 @@ are public holidays in the Czech Republic.
 Library can calculate the Easter date for a given year (it's Sunday):
 
 ```javascript
-import {getEaster} from 'holidays-cs';
+import { getEaster } from "holidays-cs";
 
 getEaster(2024).toISODate(); // 2024-03-31
 getEaster(2025).toISODate(); // 2025-04-20
@@ -101,7 +101,7 @@ Need more? Check out the [Easter Date](https://github.com/OzzyCzech/easter-date)
 ### Easter days
 
 ```javascript
-import {getGoodFriday, getHolySaturday, getEasterSunday, getEaster, getEasterMonday} from 'holidays-cs';
+import { getGoodFriday, getHolySaturday, getEasterSunday, getEaster, getEasterMonday } from "holidays-cs";
 
 getGoodFriday(2024).toISODate(); // 2024-03-29
 getHolySaturday(2024).toISODate(); // 2024-03-30
@@ -116,21 +116,20 @@ getEasterMonday(2024).toISODate(); // 2024-04-01
 You can also check if a given date is Good Friday, Holy Saturday, Easter Sunday or Easter Monday:
 
 ```javascript
-import {isGoodFriday, isHolySaturday, isEasterSunday, isEasterMonday} from 'holidays-cs';
-import {DateTime} from 'luxon';
-
+import { isGoodFriday, isHolySaturday, isEasterSunday, isEasterMonday } from "holidays-cs";
+import { DateTime } from "luxon";
 
 // 29. march 2024 - Good Friday
-isGoodFriday(DateTime.fromISO('2024-03-29')); // true
+isGoodFriday(DateTime.fromISO("2024-03-29")); // true
 
 // 30. march 2024 - Holy Saturday
-isHolySaturday(DateTime.fromISO('2024-03-30')); // true
+isHolySaturday(DateTime.fromISO("2024-03-30")); // true
 
 // 31. march 2024 - Easter Sunday
-isEasterSunday(DateTime.fromISO('2024-03-31')); // true
+isEasterSunday(DateTime.fromISO("2024-03-31")); // true
 
 // 1. april 2024 - Easter Monday
-isEasterMonday(DateTime.fromISO('2024-04-01')); // true
+isEasterMonday(DateTime.fromISO("2024-04-01")); // true
 ```
 
 ### Holy Week
@@ -140,22 +139,22 @@ Holy Week is the week before Easter plus Easter Monday.
 Starts with Palm Sunday and ends with Easter Monday.
 
 ```javascript
-import {isHolyWeek, getHollyWeekInterval} from 'holidays-cs';
+import { isHolyWeek, getHollyWeekInterval } from "holidays-cs";
 
 // 29. march 2024
-isHolyWeek(DateTime.fromISO('2024-03-29')); // true it's Good Friday
+isHolyWeek(DateTime.fromISO("2024-03-29")); // true it's Good Friday
 
 // Get the Holy Week interval
-getHollyWeekInterval(2024) // {start: DateTime, end: DateTime}
+getHollyWeekInterval(2024); // {start: DateTime, end: DateTime}
 ```
 
 You can also get the name of the day in the Holy Week:
 
 ```javascript
-import {DateTime} from 'luxon';
-import {getEasterDayName} from 'holidays-cs';
+import { DateTime } from "luxon";
+import { getEasterDayName } from "holidays-cs";
 
-getEasterDayName(DateTime.fromISO('2024-03-29')); // Velký pátek
+getEasterDayName(DateTime.fromISO("2024-03-29")); // Velký pátek
 ```
 
 ## Get day metadata
@@ -163,10 +162,10 @@ getEasterDayName(DateTime.fromISO('2024-03-29')); // Velký pátek
 You can get metadata for a given date:
 
 ```javascript
-import {DateTime} from 'luxon';
-import {getDayMeta} from 'holidays-cs';
+import { DateTime } from "luxon";
+import { getDayMeta } from "holidays-cs";
 
-const meta = getDayMeta(DateTime.fromISO('2024-05-15'));
+const meta = getDayMeta(DateTime.fromISO("2024-05-15"));
 meta.isPublicHoliday; // false ...
 ```
 
@@ -174,34 +173,34 @@ The metadata object looks like this:
 
 ```typescript
 export type SignificantDay = {
-  name: string;
-  description: string;
-  year?: number;
+	name: string;
+	description: string;
+	year?: number;
 };
 
 export type EasterMetadata = {
-  name: string | undefined;
-  isGoodFriday: boolean;
-  isHolySaturday: boolean;
-  ieEasterSunday: boolean;
-  isEasterMonday: boolean;
+	name: string | undefined;
+	isGoodFriday: boolean;
+	isHolySaturday: boolean;
+	ieEasterSunday: boolean;
+	isEasterMonday: boolean;
 };
 
 export type DayMetadata = {
-  // Significant days metadata
-  isSignificantDay: boolean;
-  significantDay?: SignificantDay;
+	// Significant days metadata
+	isSignificantDay: boolean;
+	significantDay?: SignificantDay;
 
-  // Public holidays metadata
-  isPublicHoliday: boolean;
-  publicHoliday?: string | undefined;
+	// Public holidays metadata
+	isPublicHoliday: boolean;
+	publicHoliday?: string | undefined;
 
-  // Easter metadata
-  isHolyWeek: boolean;
-  easter?: EasterMetadata | undefined;
+	// Easter metadata
+	isHolyWeek: boolean;
+	easter?: EasterMetadata | undefined;
 
-  // Shops metadata
-  shops: {areOpen: boolean; status: string};
+	// Shops metadata
+	shops: { areOpen: boolean; status: string };
 };
 ```
 
